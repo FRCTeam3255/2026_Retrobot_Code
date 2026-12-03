@@ -6,6 +6,9 @@ package frc.robot.subsystems;
 
 import edu.wpi.first.epilogue.Logged;
 import edu.wpi.first.math.geometry.Pose3d;
+import edu.wpi.first.math.geometry.Rotation3d;
+import edu.wpi.first.math.geometry.Transform3d;
+import edu.wpi.first.units.Units;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.FieldObject2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -19,14 +22,33 @@ public class RobotPoses extends SubsystemBase {
   FieldObject2d robotObject = field2d.getObject("Robot");
 
   Pose3d modelDrivetrain = Pose3d.kZero;
+  Pose3d model0ElevatorBaseStage = Pose3d.kZero; // linear movement
+  Pose3d model1ElevatorFirstStage = Pose3d.kZero; // linear movement
+  Pose3d model2ElevatorCarriage = Pose3d.kZero; // linear movement
+  Pose3d model3Intake = Pose3d.kZero; // moves with elevator
+  Pose3d model4BuddyClimbForks = Pose3d.kZero; // pivot
+
+  Transform3d elevatorFirstStageTransform3d;
+  Transform3d elevatorCarriageTransform3d;
+  Rotation3d buddyClimbRotation3d;
 
   public RobotPoses() {
-
     SmartDashboard.putData("Field", field2d);
   }
 
   @Override
   public void periodic() {
+    elevatorFirstStageTransform3d = new Transform3d(
+        Units.Inches.of(0),
+        Units.Inches.of(0),
+        RobotContainer.positionalInstance.getLiftPosition(),
+        Rotation3d.kZero);
+    elevatorCarriageTransform3d = new Transform3d(
+        Units.Inches.of(0),
+        Units.Inches.of(0),
+        RobotContainer.positionalInstance.getLiftPosition().times(2),
+        Rotation3d.kZero);
+
     robotObject.setPose(RobotContainer.drivetrainInstance.getPose());
     // This method will be called once per scheduler run
 
