@@ -29,9 +29,10 @@ public class ConstPositional {
   public static final Distance PREP_LEVELED_2_LAYERS_HEIGHT = Units.Inches.of(5);
   public static final Distance PREP_TIPPED_DOWN_2_LAYERS_HEIGHT = Units.Inches.of(5);
   public static final Distance PREP_SCALE_HEIGHT = Units.Inches.of(5);
- 
-  public static final Angle INTAKE_PIVOT_ZERO = Units.Degrees.of(0);
-  
+
+  public static final Angle PIVOT_ZERO = Units.Degrees.of(0);
+  public static final Angle PREP_BUDDY_CLIMB_ANGLE = Units.Degrees.of(70);
+
   public static final Distance ZERO = Units.Inches.of(0);
   public static final Distance PREP_INTAKE_LV1_HEIGHT = Units.Inches.of(0); // TODO:GET ACTUAL VALUE
   public static final Distance PREP_INTAKE_LV2_HEIGHT = Units.Inches.of(15); // TODO:GET ACTUAL VALUE
@@ -44,8 +45,28 @@ public class ConstPositional {
   public static TalonFXConfiguration INTAKE_PIVOT_CONFIG = new TalonFXConfiguration();
   static {
     // Configure TalonFXConfiguration objects here
-    FORK_CONFIG.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
     FORK_CONFIG.MotorOutput.NeutralMode = NeutralModeValue.Brake;
+    FORK_CONFIG.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
+    FORK_CONFIG.SoftwareLimitSwitch.ForwardSoftLimitEnable = true;
+    FORK_CONFIG.SoftwareLimitSwitch.ForwardSoftLimitThreshold = Units.Degrees.of(0).in(Units.Degrees);
+    FORK_CONFIG.SoftwareLimitSwitch.ReverseSoftLimitEnable = true;
+    FORK_CONFIG.SoftwareLimitSwitch.ReverseSoftLimitThreshold = Units.Degrees.of(0).in(Units.Degrees);
+    FORK_CONFIG.Slot0.GravityType = GravityTypeValue.Elevator_Static;
+    FORK_CONFIG.Slot0.kP = 0;
+    FORK_CONFIG.Slot0.kI = 0;
+    FORK_CONFIG.Slot0.kD = 0;
+    FORK_CONFIG.Slot0.kS = 0;
+    FORK_CONFIG.Slot0.kG = 0;
+    FORK_CONFIG.Slot0.StaticFeedforwardSign = StaticFeedforwardSignValue.UseClosedLoopSign;
+    FORK_CONFIG.Feedback.SensorToMechanismRatio = 0;
+    FORK_CONFIG.MotionMagic.MotionMagicCruiseVelocity = 0;
+    FORK_CONFIG.MotionMagic.MotionMagicAcceleration = 0;
+    FORK_CONFIG.MotionMagic.MotionMagicExpo_kV = 0;
+    FORK_CONFIG.MotionMagic.MotionMagicExpo_kA = 0.00;
+    FORK_CONFIG.CurrentLimits.SupplyCurrentLimitEnable = true;
+    FORK_CONFIG.CurrentLimits.SupplyCurrentLowerLimit = 30;
+    FORK_CONFIG.CurrentLimits.SupplyCurrentLimit = 60;
+    FORK_CONFIG.CurrentLimits.SupplyCurrentLowerTime = 1;
 
     WEST_LIFT_CONFIG.MotorOutput.NeutralMode = NeutralModeValue.Brake;
     WEST_LIFT_CONFIG.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
@@ -110,7 +131,7 @@ public class ConstPositional {
     INTAKE_PIVOT_CONFIG.Slot0.kS = 0;
     INTAKE_PIVOT_CONFIG.Slot0.kG = 0;
     INTAKE_PIVOT_CONFIG.Slot0.StaticFeedforwardSign = StaticFeedforwardSignValue.UseClosedLoopSign;
-    INTAKE_PIVOT_CONFIG.Feedback.SensorToMechanismRatio = 0; 
+    INTAKE_PIVOT_CONFIG.Feedback.SensorToMechanismRatio = 0;
     INTAKE_PIVOT_CONFIG.MotionMagic.MotionMagicCruiseVelocity = 0;
     INTAKE_PIVOT_CONFIG.MotionMagic.MotionMagicAcceleration = 0;
     INTAKE_PIVOT_CONFIG.MotionMagic.MotionMagicExpo_kV = 0;

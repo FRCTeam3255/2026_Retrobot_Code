@@ -26,7 +26,7 @@ public class BasePrepIntake extends Command {
   @Override
   public void initialize() {
     RobotContainer.positionalInstance.setLiftPosition(elevatorPosition);
-    RobotContainer.positionalInstance.setIntakePivotDegrees(ConstPositional.INTAKE_PIVOT_ZERO);
+    RobotContainer.positionalInstance.setIntakePivotDegrees(ConstPositional.PIVOT_ZERO);
   }
 
   // Called every time the scheduler runs while the command is scheduled.
