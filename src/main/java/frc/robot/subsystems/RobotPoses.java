@@ -6,6 +6,9 @@ package frc.robot.subsystems;
 
 import edu.wpi.first.epilogue.Logged;
 import edu.wpi.first.math.geometry.Pose3d;
+import edu.wpi.first.math.geometry.Rotation3d;
+import edu.wpi.first.math.geometry.Transform3d;
+import edu.wpi.first.units.Units;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.FieldObject2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -34,13 +37,20 @@ public class RobotPoses extends SubsystemBase {
   public void periodic() {
     robotObject.setPose(RobotContainer.drivetrainInstance.getPose());
     // This method will be called once per scheduler run
-    elevatorFirstStageTransformation3D = new Transform3d(
-      Units.Inches.of(0),
-      Units.Inches.of(0),
-      RobotContainer.positionalInstance.getLiftPosition(),
+        Transform3d elevatorFirstStageTransform3d = new Transform3d(
+          Units.Inches.of(0),
+          Units.Inches.of(0),
+          RobotContainer.positionalInstance.getLiftPosition(),
+          Rotation3d.kZero);
+    Transform3d elevatorCarriageTransform3d = new Transform3d(
+          Units.Inches.of(0),
+          Units.Inches.of(0),
+RobotContainer.positionalInstance.getLiftPosition().times(2),
       Rotation3d.kZero);
+
+    
     // Robot Positions
     modelDrivetrain = new Pose3d(RobotContainer.drivetrainInstance.getPose());
-    
+
   }
 }
