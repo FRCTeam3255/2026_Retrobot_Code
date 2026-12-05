@@ -11,6 +11,7 @@ import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.ctre.phoenix6.signals.StaticFeedforwardSignValue;
 
 import edu.wpi.first.units.Units;
+import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.Distance;
 
 /** Add your docs here. */
@@ -28,7 +29,9 @@ public class ConstPositional {
   public static final Distance PREP_LEVELED_2_LAYERS_HEIGHT = Units.Inches.of(5);
   public static final Distance PREP_TIPPED_DOWN_2_LAYERS_HEIGHT = Units.Inches.of(5);
   public static final Distance PREP_SCALE_HEIGHT = Units.Inches.of(5);
-
+ 
+  public static final Angle INTAKE_PIVOT_ZERO = Units.Degrees.of(0);
+  
   public static final Distance ZERO = Units.Inches.of(0);
   public static final Distance PREP_INTAKE_LV1_HEIGHT = Units.Inches.of(0); // TODO:GET ACTUAL VALUE
   public static final Distance PREP_INTAKE_LV2_HEIGHT = Units.Inches.of(15); // TODO:GET ACTUAL VALUE
@@ -38,7 +41,7 @@ public class ConstPositional {
   public static TalonFXConfiguration WEST_LIFT_CONFIG = new TalonFXConfiguration();
   public static TalonFXConfiguration EAST_LIFT_CONFIG = new TalonFXConfiguration();
   public static TalonFXConfiguration FORK_CONFIG = new TalonFXConfiguration();
-
+  public static TalonFXConfiguration INTAKE_PIVOT_CONFIG = new TalonFXConfiguration();
   static {
     // Configure TalonFXConfiguration objects here
     FORK_CONFIG.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
@@ -94,5 +97,27 @@ public class ConstPositional {
     EAST_LIFT_CONFIG.CurrentLimits.SupplyCurrentLimit = 60;
     EAST_LIFT_CONFIG.CurrentLimits.SupplyCurrentLowerTime = 1;
 
+    INTAKE_PIVOT_CONFIG.MotorOutput.NeutralMode = NeutralModeValue.Brake;
+    INTAKE_PIVOT_CONFIG.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
+    INTAKE_PIVOT_CONFIG.SoftwareLimitSwitch.ForwardSoftLimitEnable = true;
+    INTAKE_PIVOT_CONFIG.SoftwareLimitSwitch.ForwardSoftLimitThreshold = Units.Degrees.of(0).in(Units.Degrees);
+    INTAKE_PIVOT_CONFIG.SoftwareLimitSwitch.ReverseSoftLimitEnable = true;
+    INTAKE_PIVOT_CONFIG.SoftwareLimitSwitch.ReverseSoftLimitThreshold = Units.Degrees.of(0).in(Units.Degrees);
+    INTAKE_PIVOT_CONFIG.Slot0.GravityType = GravityTypeValue.Elevator_Static;
+    INTAKE_PIVOT_CONFIG.Slot0.kP = 0;
+    INTAKE_PIVOT_CONFIG.Slot0.kI = 0;
+    INTAKE_PIVOT_CONFIG.Slot0.kD = 0;
+    INTAKE_PIVOT_CONFIG.Slot0.kS = 0;
+    INTAKE_PIVOT_CONFIG.Slot0.kG = 0;
+    INTAKE_PIVOT_CONFIG.Slot0.StaticFeedforwardSign = StaticFeedforwardSignValue.UseClosedLoopSign;
+    INTAKE_PIVOT_CONFIG.Feedback.SensorToMechanismRatio = 0; 
+    INTAKE_PIVOT_CONFIG.MotionMagic.MotionMagicCruiseVelocity = 0;
+    INTAKE_PIVOT_CONFIG.MotionMagic.MotionMagicAcceleration = 0;
+    INTAKE_PIVOT_CONFIG.MotionMagic.MotionMagicExpo_kV = 0;
+    INTAKE_PIVOT_CONFIG.MotionMagic.MotionMagicExpo_kA = 0.00;
+    INTAKE_PIVOT_CONFIG.CurrentLimits.SupplyCurrentLimitEnable = true;
+    INTAKE_PIVOT_CONFIG.CurrentLimits.SupplyCurrentLowerLimit = 30;
+    INTAKE_PIVOT_CONFIG.CurrentLimits.SupplyCurrentLimit = 60;
+    INTAKE_PIVOT_CONFIG.CurrentLimits.SupplyCurrentLowerTime = 1;
   }
 }
