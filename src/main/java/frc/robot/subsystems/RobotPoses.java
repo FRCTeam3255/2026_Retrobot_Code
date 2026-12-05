@@ -34,7 +34,11 @@ public class RobotPoses extends SubsystemBase {
   public void periodic() {
     robotObject.setPose(RobotContainer.drivetrainInstance.getPose());
     // This method will be called once per scheduler run
-
+    elevatorFirstStageTransformation3D = new Transform3d(
+      Units.Inches.of(0),
+      Units.Inches.of(0),
+      RobotContainer.positionalInstance.getLiftPosition(),
+      Rotation3d.kZero);
     // Robot Positions
     modelDrivetrain = new Pose3d(RobotContainer.drivetrainInstance.getPose());
     
