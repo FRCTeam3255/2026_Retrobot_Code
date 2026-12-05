@@ -9,6 +9,7 @@ import static edu.wpi.first.units.Units.Inches;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.RobotContainer;
+import frc.robot.constants.ConstPositional;
 
 /* You should consider using the more terse Command factories API instead https://docs.wpilib.org/en/stable/docs/software/commandbased/organizing-command-based.html#defining-commands */
 public class BasePrepIntake extends Command {
@@ -25,6 +26,7 @@ public class BasePrepIntake extends Command {
   @Override
   public void initialize() {
     RobotContainer.positionalInstance.setLiftPosition(elevatorPosition);
+    RobotContainer.positionalInstance.setIntakePivotDegrees(ConstPositional.INTAKE_PIVOT_ZERO);
   }
 
   // Called every time the scheduler runs while the command is scheduled.
