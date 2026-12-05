@@ -8,6 +8,7 @@ import edu.wpi.first.epilogue.Logged;
 import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.math.geometry.Rotation3d;
 import edu.wpi.first.math.geometry.Transform3d;
+import edu.wpi.first.math.geometry.Translation3d;
 import edu.wpi.first.units.Units;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.FieldObject2d;
@@ -28,9 +29,13 @@ public class RobotPoses extends SubsystemBase {
   Pose3d model3Intake = Pose3d.kZero; // moves with elevator
   Pose3d model4BuddyClimbForks = Pose3d.kZero; // pivot
 
+  Translation3d buddyClimbForksPivotPoint;
+  Translation3d intakePivotPoint;
+
   Transform3d elevatorFirstStageTransform3d;
   Transform3d elevatorCarriageTransform3d;
   Rotation3d buddyClimbRotation3d;
+  Rotation3d intakeRotation3d;
 
   public RobotPoses() {
     SmartDashboard.putData("Field", field2d);
@@ -54,5 +59,10 @@ public class RobotPoses extends SubsystemBase {
 
     // Robot Positions
     modelDrivetrain = new Pose3d(RobotContainer.drivetrainInstance.getPose());
+    model0ElevatorBaseStage = Pose3d.kZero;
+    model1ElevatorFirstStage = Pose3d.kZero.transformBy(elevatorFirstStageTransform3d);
+    model2ElevatorCarriage = Pose3d.kZero.transformBy(elevatorCarriageTransform3d);
+    model3Intake = model2ElevatorCarriage.rotateAround(intakePivotPoint, intakeRotation3d);
+    model4BuddyClimbForks = Pose3d.kZero.rotateAround(buddyClimbForksPivotPoint, buddyClimbRotation3d);
   }
 }
