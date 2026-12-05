@@ -19,9 +19,14 @@ public class RobotPoses extends SubsystemBase {
   FieldObject2d robotObject = field2d.getObject("Robot");
 
   Pose3d modelDrivetrain = Pose3d.kZero;
+  Pose3d model0ElevatorBaseStage = Pose3d.kZero;
+  Pose3d model1ElevatorFirstStage = Pose3d.kZero;
+  Pose3d model2ElevatorCarriage = Pose3d.kZero;
+  Pose3d model3Intake = Pose3d.kZero;
+  Pose3d model4BuddyClimbForks = Pose3d.kZero;
 
   public RobotPoses() {
-
+    
     SmartDashboard.putData("Field", field2d);
   }
 
@@ -29,8 +34,13 @@ public class RobotPoses extends SubsystemBase {
   public void periodic() {
     robotObject.setPose(RobotContainer.drivetrainInstance.getPose());
     // This method will be called once per scheduler run
-
+    elevatorFirstStageTransformation3D = new Transform3d(
+      Units.Inches.of(0),
+      Units.Inches.of(0),
+      RobotContainer.positionalInstance.getLiftPosition(),
+      Rotation3d.kZero);
     // Robot Positions
     modelDrivetrain = new Pose3d(RobotContainer.drivetrainInstance.getPose());
+    
   }
 }
