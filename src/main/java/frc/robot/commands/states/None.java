@@ -8,7 +8,6 @@ import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.RobotContainer;
 import frc.robot.constants.ConstFreeSpin;
 import frc.robot.constants.ConstPositional;
-import frc.robot.constants.ConstStateMachine.RobotStates;
 
 /* You should consider using the more terse Command factories API instead https://docs.wpilib.org/en/stable/docs/software/commandbased/organizing-command-based.html#defining-commands */
 public class None extends Command {
@@ -25,7 +24,7 @@ public class None extends Command {
   public void initialize() {
     RobotContainer.freeSpinInstance.setIntakePercentOutput(ConstFreeSpin.STOP);
     RobotContainer.positionalInstance.setLiftPosition(ConstPositional.ZERO);
-    RobotContainer.positionalInstance.setForkLiftPercentOutput(ConstPositional.STOP);
+    RobotContainer.positionalInstance.setForkLiftPivotDegrees(ConstPositional.PIVOT_ZERO);
   }
 
   // Called every time the scheduler runs while the command is scheduled.
