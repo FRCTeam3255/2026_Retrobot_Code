@@ -22,12 +22,16 @@ import frc.robot.constants.ConstPositional;
 public class Positional extends SubsystemBase {
   MotionMagicExpoVoltage elevatorPositionRequest = new MotionMagicExpoVoltage(0);
   public Distance elevatorLiftLastDesiredPosition = Units.Inches.zero();
+
   MotionMagicExpoVoltage intakePositionRequest = new MotionMagicExpoVoltage(0);
   public Angle intakePivotLastDesiredAngle = Units.Degrees.zero();
 
+  MotionMagicExpoVoltage forkLiftPositionRequest = new MotionMagicExpoVoltage(0);
+  public Angle forkLiftLastDesiredAngle = Units.Degrees.zero();
+
   final TalonFX elevatorWestLeader = new TalonFX(DeviceIDs.positionalIDs.ELEVATOR_WEST_CAN);
   final TalonFX elevatorEastFollower = new TalonFX(DeviceIDs.positionalIDs.ELEVATOR_EAST_CAN);
-  final TalonFX forkLift = new TalonFX(DeviceIDs.positionalIDs.FORK_LIFT_CAN);
+  final TalonFX forkLiftPivot = new TalonFX(DeviceIDs.positionalIDs.FORK_LIFT_CAN);
   final TalonFX intakePivot = new TalonFX(DeviceIDs.positionalIDs.INTAKE_PIVOT_CAN);
 
   Follower ElevatorFollower = new Follower(elevatorWestLeader.getDeviceID(), MotorAlignmentValue.Opposed);
@@ -35,7 +39,7 @@ public class Positional extends SubsystemBase {
   public Positional() {
     elevatorEastFollower.getConfigurator().apply(ConstPositional.EAST_LIFT_CONFIG);
     elevatorWestLeader.getConfigurator().apply(ConstPositional.WEST_LIFT_CONFIG);
-    forkLift.getConfigurator().apply(ConstPositional.FORK_CONFIG);
+    forkLiftPivot.getConfigurator().apply(ConstPositional.FORK_CONFIG);
     intakePivot.getConfigurator().apply(ConstPositional.INTAKE_PIVOT_CONFIG);
   }
 
@@ -52,8 +56,16 @@ public class Positional extends SubsystemBase {
     return Units.Inches.of(elevatorWestLeader.getPosition().getValueAsDouble());
   }
 
-  public void setForkLiftPercentOutput(double percentOutput) {
-    forkLift.set(percentOutput);
+  public void setForkLiftPivotDegrees(Angle degrees) {
+    forkLiftPivot.setControl(forkLiftPositionRequest.withPosition(degrees));
+    forkLiftLastDesiredAngle = degrees;
+  }
+
+  public Angle getForkliftPivotDegrees() {
+    if (Robot.isSimulation()) {
+      return forkLiftLastDesiredAngle;
+    }
+    return forkLiftPivot.getPosition().getValue();
   }
 
   public void setIntakePivotDegrees(Angle degrees) {
