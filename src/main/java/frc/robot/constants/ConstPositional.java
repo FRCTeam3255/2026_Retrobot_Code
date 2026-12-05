@@ -110,7 +110,7 @@ public class ConstPositional {
     INTAKE_PIVOT_CONFIG.Slot0.kS = 0;
     INTAKE_PIVOT_CONFIG.Slot0.kG = 0;
     INTAKE_PIVOT_CONFIG.Slot0.StaticFeedforwardSign = StaticFeedforwardSignValue.UseClosedLoopSign;
-    INTAKE_PIVOT_CONFIG.Feedback.SensorToMechanismRatio = 0 / ((0 / 0) * (0 / 0) * (0 * Math.PI));
+    INTAKE_PIVOT_CONFIG.Feedback.SensorToMechanismRatio = 0; 
     INTAKE_PIVOT_CONFIG.MotionMagic.MotionMagicCruiseVelocity = 0;
     INTAKE_PIVOT_CONFIG.MotionMagic.MotionMagicAcceleration = 0;
     INTAKE_PIVOT_CONFIG.MotionMagic.MotionMagicExpo_kV = 0;
