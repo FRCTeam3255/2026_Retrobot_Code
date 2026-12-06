@@ -205,14 +205,16 @@ public final class ConstStateMachine {
 
           Map.entry(RobotStates.PREP_CLIMB, Set.of(
               RobotStates.NONE,
-              RobotStates.CLIMBING)),
+              RobotStates.CLIMBING,
+              RobotStates.PREP_BUDDY_CLIMB)),
 
           Map.entry(RobotStates.CLIMBING, Set.of(
               RobotStates.PREP_CLIMB)),
 
           Map.entry(RobotStates.PREP_BUDDY_CLIMB, Set.of(
             RobotStates.NONE,
-            RobotStates.CLIMBING)),
+            RobotStates.CLIMBING,
+            RobotStates.RETRACT_BUDDY_CLIMB)),
 
           Map.entry(RobotStates.RETRACT_BUDDY_CLIMB, Set.of(
             RobotStates.NONE

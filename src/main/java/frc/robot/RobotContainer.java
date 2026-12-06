@@ -69,7 +69,7 @@ public class RobotContainer {
   private AutoFactory autoFactory;
 
   private final SN_XboxController conDriver = new SN_XboxController(controllerIDs.DRIVER_USB);
-  private final SN_XboxController conOperator = new SN_XboxController(controllerIDs.DRIVER_USB);
+  private final SN_XboxController conOperator = new SN_XboxController(controllerIDs.OPERATOR_USB);
 
   public static final FreeSpin freeSpinInstance = new FreeSpin();
   private final FreeSpin loggedFreeSpinInstance = freeSpinInstance;
@@ -188,20 +188,23 @@ public class RobotContainer {
     hasPowerCubeTrigger
         .onTrue(HAS_POWER_CUBE.TRY());
 
-    conOperator.btn_B
-        .onTrue(PREP_BUDDY_CLIMB.TRY());
+    
 
     hasPowerCubeTrigger
         .onTrue(HAS_POWER_CUBE.TRY());
       
       
-        conOperator.btn_A
-      .onTrue(RETRACT_BUDDY_CLIMB.TRY());
+
 
   }
 
   private void configOperatorBindings() {
     // Add operator bindings here if needed
+conOperator.btn_B
+        .onTrue(PREP_BUDDY_CLIMB.TRY());
+
+        conOperator.btn_A
+      .onTrue(RETRACT_BUDDY_CLIMB.TRY());
   }
 
   public void configAutonomous() {

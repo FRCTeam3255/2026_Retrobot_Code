@@ -23,7 +23,7 @@ public class ConstPositional {
   public static final Distance CLIMB = Units.Inches.of(6);
   public static final Distance PREP_CLIMB = Units.Inches.of(28.5); // TODO:GET ACTUAL 
   public static final Distance PREP_BUDDY_CLIMB = Units.Inches.of(11); // TODO:GET ACTUAL 
-  public static final Distance RETRACT_BUDDY_CLIMB = Units.Inches.of(-11); // TODO:GET ACTUAL 
+  public static final Distance RETRACT_BUDDY_CLIMB = Units.Inches.of(0); // TODO:GET ACTUAL 
   public static final Distance PREP_EXCHANGE_HEIGHT = Units.Inches.of(0);
   public static final Distance PREP_TIPPED_UP_2_LAYERS_HEIGHT = Units.Inches.of(15);
   public static final Distance PREP_TIPPED_UP_SCALE_HEIGHT = Units.Inches.of(12);
@@ -34,7 +34,7 @@ public class ConstPositional {
 
   public static final Angle PIVOT_ZERO = Units.Degrees.of(0);
   public static final Angle PREP_BUDDY_CLIMB_ANGLE = Units.Degrees.of(70);
-  public static final Angle RETRACT_BUDDY_CLIMB_ANGLE = Units.Degrees.of(-70);
+  public static final Angle RETRACT_BUDDY_CLIMB_ANGLE = Units.Degrees.of(70);
 
 
   public static final Distance ZERO = Units.Inches.of(0);
