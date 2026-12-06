@@ -19,8 +19,6 @@ public class PrepClimb extends Command {
   @Override
   public void initialize() {
     RobotContainer.positionalInstance.setLiftPosition(ConstPositional.PREP_CLIMB);
-    RobotContainer.positionalInstance.setForkLiftPivotDegrees(ConstPositional.PREP_BUDDY_CLIMB_ANGLE);
-
   }
 
   // Called every time the scheduler runs while the command is scheduled.

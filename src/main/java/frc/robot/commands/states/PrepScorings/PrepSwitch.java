@@ -11,8 +11,7 @@ public class PrepSwitch extends BasePrepScoring {
   /** Creates a new PrepSwitch. */
   public PrepSwitch() {
     // Use addRequirements() here to declare subsystem dependencies.
-    super(ConstPositional.PREP_SWITCH);
+    super(ConstPositional.PREP_SWITCH, ConstPositional.PIVOT_ZERO);
   }
-
 
 }

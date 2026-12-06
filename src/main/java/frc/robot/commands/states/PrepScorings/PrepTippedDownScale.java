@@ -10,6 +10,7 @@ import frc.robot.constants.ConstPositional;
 /* You should consider using the more terse Command factories API instead https://docs.wpilib.org/en/stable/docs/software/commandbased/organizing-command-based.html#defining-commands */
 public class PrepTippedDownScale extends BasePrepScoring {
   /** Creates a new PrepTippedDownScale. */
-  public PrepTippedDownScale(){
-    super(ConstPositional.PREP_TIPPED_DOWN_SCALE_HEIGHT);
-  }}
+  public PrepTippedDownScale() {
+    super(ConstPositional.PREP_TIPPED_DOWN_SCALE_HEIGHT, ConstPositional.PIVOT_ZERO);
+  }
+}
