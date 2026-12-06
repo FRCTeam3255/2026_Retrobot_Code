@@ -26,7 +26,7 @@
       "zeroedRotations": [
         {
           "axis": "x",
-          "degrees": 90
+          "degrees": 180
         },
         {
           "axis": "y",
@@ -47,7 +47,7 @@
       "zeroedRotations": [
         {
           "axis": "x",
-          "degrees": -180
+          "degrees": 180
         },
         {
           "axis": "y",
@@ -55,7 +55,7 @@
         },
         {
           "axis": "z",
-          "degrees": -90
+          "degrees": 90
         }
       ],
       "zeroedPosition": [
@@ -76,7 +76,7 @@
         },
         {
           "axis": "z",
-          "degrees": -90
+          "degrees": 90
         }
       ],
       "zeroedPosition": [
@@ -97,7 +97,7 @@
         },
         {
           "axis": "z",
-          "degrees": -90
+          "degrees": 90
         }
       ],
       "zeroedPosition": [
