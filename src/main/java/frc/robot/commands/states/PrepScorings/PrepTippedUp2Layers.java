@@ -11,7 +11,8 @@ public class PrepTippedUp2Layers extends BasePrepScoring {
   /** Creates a new PrepTippedUp2Layers. */
   public PrepTippedUp2Layers() {
     // Use addRequirements() here to declare subsystem dependencies.
-    super(ConstPositional.PREP_TIPPED_UP_2_LAYERS_HEIGHT);
+    super(ConstPositional.PREP_TIPPED_UP_2_LAYERS_HEIGHT, ConstPositional.PREP_TIPPED_UP_2_LAYERS_ANGLE );
+
   }
 
 }
