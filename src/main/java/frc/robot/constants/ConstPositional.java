@@ -35,6 +35,8 @@ public class ConstPositional {
   public static final Angle PIVOT_ZERO = Units.Degrees.of(0);
   public static final Angle PREP_BUDDY_CLIMB_ANGLE = Units.Degrees.of(70);
   public static final Angle RETRACT_BUDDY_CLIMB_ANGLE = Units.Degrees.of(70);
+  public static final Angle PREP_TIPPED_UP_2_LAYERS_ANGLE = Units.Degrees.of(80);
+  public static final Angle PREP_TIPPED_UP_SCALE_ANGLE = Units.Degrees.of(80);
 
 
   public static final Distance ZERO = Units.Inches.of(0);
