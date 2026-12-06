@@ -19,7 +19,7 @@ public class PrepClimb extends Command {
   @Override
   public void initialize() {
     RobotContainer.positionalInstance.setLiftPosition(ConstPositional.PREP_CLIMB);
-    RobotContainer.positionalInstance.setForkLiftPercentOutput(ConstPositional.FORK_OUT);
+    RobotContainer.positionalInstance.setForkLiftPivotDegrees(ConstPositional.PREP_BUDDY_CLIMB_ANGLE);
 
   }
 
