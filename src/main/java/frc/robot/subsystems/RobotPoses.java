@@ -31,10 +31,12 @@ public class RobotPoses extends SubsystemBase {
   
   Transform3d elevatorFirstStageTransform3d;
   Transform3d elevatorCarriageTransform3d;
-  Translation3d buddyClimbForksPivotPoint;
-  Translation3d intakePivotPoint;
-  Rotation3d buddyClimbRotation3d;
-  Rotation3d intakeRotation3d;
+  
+  Translation3d buddyClimbForksPivotPoint= new Translation3d(0, 0, 0);
+  Translation3d intakePivotPoint = new Translation3d(0,0,0);
+ 
+  Rotation3d buddyClimbRotation3d = Rotation3d.kZero;
+  Rotation3d intakeRotation3d = Rotation3d.kZero;
   
   
   public RobotPoses() {
@@ -56,14 +58,30 @@ public class RobotPoses extends SubsystemBase {
           Units.Inches.of(0),
 RobotContainer.positionalInstance.getLiftPosition().times(2),
       Rotation3d.kZero);
+  
+    buddyClimbRotation3d = new Rotation3d(
+    Units.Degrees.of(0),
+    RobotContainer.positionalInstance.getForkliftPivotDegrees(),
+    Units.Degrees.of(0)
 
+
+
+    
+    );
+    intakeRotation3d = new Rotation3d(
+    Units.Degrees.of(0),
+    RobotContainer.positionalInstance.getIntakePivotDegrees(),
+    Units.Degrees.of(0)
+    );
     
     // Robot Positions
     modelDrivetrain = new Pose3d(RobotContainer.drivetrainInstance.getPose());
     model0ElevatorBaseStage = Pose3d.kZero;
     model1ElevatorFirstStage = Pose3d.kZero.transformBy(elevatorFirstStageTransform3d);
     model2ElevatorCarriage = Pose3d.kZero.transformBy(elevatorCarriageTransform3d);
-    model3Intake = model2ElevatorCarriage.rotateAround(intakePivotPoint, intakeRotation3d);
+    model3Intake = model2ElevatorCarriage.rotateAround(
+        intakePivotPoint.plus(model2ElevatorCarriage.getTranslation()),
+        intakeRotation3d);
     model4BuddyClimbForks = Pose3d.kZero.rotateAround(buddyClimbForksPivotPoint, buddyClimbRotation3d);
   }
 }
