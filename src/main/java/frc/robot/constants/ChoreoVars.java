@@ -15,6 +15,8 @@ public final class ChoreoVars {
     public static final class Poses {
         public static final Pose2d pid_end = new Pose2d(3.573, 3.052, Rotation2d.kZero);
         public static final Pose2d pid_start = new Pose2d(3.573, 6.052, Rotation2d.kZero);
+        public static final Pose2d non_exchange_starting_line_switch = new Pose2d(3.048, 2.413, Rotation2d.kZero);
+        public static final Pose2d non_exchange_switch = new Pose2d(3.175, 2.413, Rotation2d.kZero);
 
         private Poses() {}
     }

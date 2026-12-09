@@ -56,10 +56,10 @@ public class ConstDrivetrain {
   public static final Time ROTATION_DELAY = Seconds.of(0.5);
 
   // TODO: Swoffsets
-  public static final Angle FRONT_LEFT_ABS_ENCODER_OFFSET = Rotations.of(-0.3818359375);
-  public static final Angle FRONT_RIGHT_ABS_ENCODER_OFFSET = Rotations.of(0.06298828125);
-  public static final Angle BACK_LEFT_ABS_ENCODER_OFFSET = Rotations.of(0.137939453125);
-  public static final Angle BACK_RIGHT_ABS_ENCODER_OFFSET = Rotations.of(0.337890625);
+  public static final Angle FRONT_LEFT_ABS_ENCODER_OFFSET = Rotations.of(0.291015625);
+  public static final Angle FRONT_RIGHT_ABS_ENCODER_OFFSET = Rotations.of(0.04833984375);
+  public static final Angle BACK_LEFT_ABS_ENCODER_OFFSET = Rotations.of(0.2705078125);
+  public static final Angle BACK_RIGHT_ABS_ENCODER_OFFSET = Rotations.of(0.2958984375);
 
   public static class PRACTICE_BOT {
     // TODO: Swoffsets
@@ -73,7 +73,7 @@ public class ConstDrivetrain {
 
   // Physical dimensions
   // TODO: Confirm Gear Ratios
-  public static Ratios GEAR_RATIOS = new Ratios(12.8, 6.122448979591837, 3.5714285714285716);
+  public static Ratios GEAR_RATIOS = new Ratios(11.314285714285717, 6.557142857142858, 3.5714285714285716);
 
   // TODO: Replace with actual measurement
   public static Distance WHEEL_DIAMETER = Inches.of(4.0);
@@ -112,7 +112,7 @@ public class ConstDrivetrain {
   // TODO: Replace with actual measurement
   public static final boolean INVERT_LEFT_SIDE_DRIVE = false;
   public static final boolean INVERT_RIGHT_SIDE_DRIVE = true;
-  public static final boolean INVERT_STEER = false;
+  public static final boolean INVERT_STEER = true;
   public static final boolean INVERT_STEER_ENCODER = false;
 
   // -- CONFIGS --

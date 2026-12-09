@@ -31,13 +31,29 @@ public record ChoreoTraj(
 	    new Pose2d(3.573, 6.052, Rotation2d.fromRadians(0)),
 	    new Pose2d(3.573, 3.052, Rotation2d.fromRadians(0))
 	);
+	public static final ChoreoTraj NonExchangeStartingLineSwitch = new ChoreoTraj(
+	    "NonExchangeStartingLineSwitch",
+	    OptionalInt.empty(),
+	    3.54331,
+	    new Pose2d(3.983, 7.223, Rotation2d.fromRadians(1.571)),
+	    new Pose2d(8.303, 4.04, Rotation2d.fromRadians(1.571))
+	);
+	public static final ChoreoTraj NonExchangeSwitchPowerCubeZone = new ChoreoTraj(
+	    "NonExchangeSwitchPowerCubeZone",
+	    OptionalInt.empty(),
+	    1.17192,
+	    new Pose2d(3.175, 2.413, Rotation2d.fromRadians(0)),
+	    new Pose2d(2.083, 4.115, Rotation2d.fromRadians(0))
+	);
 
     /**
      * A map between trajectory names and their corresponding data.
      * This allows for trajectory data to be looked up with strings during runtime.
      */
     public static final Map<String, ChoreoTraj> ALL_TRAJECTORIES = Map.ofEntries(
-    	Map.entry("AutoPIDTuning", AutoPIDTuning)
+    	Map.entry("AutoPIDTuning", AutoPIDTuning),
+		Map.entry("NonExchangeStartingLineSwitch", NonExchangeStartingLineSwitch),
+		Map.entry("NonExchangeSwitchPowerCubeZone", NonExchangeSwitchPowerCubeZone)
     );
 
     /**

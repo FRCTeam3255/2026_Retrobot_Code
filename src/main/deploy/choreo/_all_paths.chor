@@ -5,6 +5,34 @@
  "variables":{
   "expressions":{},
   "poses":{
+   "non_exchange_starting_line_switch":{
+    "x":{
+     "exp":"120 in",
+     "val":3.048
+    },
+    "y":{
+     "exp":"95 in",
+     "val":2.413
+    },
+    "heading":{
+     "exp":"0 deg",
+     "val":0.0
+    }
+   },
+   "non_exchange_switch":{
+    "x":{
+     "exp":"125 in",
+     "val":3.175
+    },
+    "y":{
+     "exp":"95 in",
+     "val":2.413
+    },
+    "heading":{
+     "exp":"0 deg",
+     "val":0.0
+    }
+   },
    "pid_end":{
     "x":{
      "exp":"pid_start.x",
