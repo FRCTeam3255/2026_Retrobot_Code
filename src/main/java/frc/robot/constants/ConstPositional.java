@@ -21,7 +21,9 @@ public class ConstPositional {
   public static final Distance PREP_SWITCH = Units.Inches.of(12); // TODO:GET ACTUAL VALUE
   public static final double FORK_OUT = 0.2;
   public static final Distance CLIMB = Units.Inches.of(6);
-  public static final Distance PREP_CLIMB = Units.Inches.of(28.5); // TODO:GET ACTUAL VALUE
+  public static final Distance PREP_CLIMB = Units.Inches.of(80
+
+  ); // TODO:GET ACTUAL VALUE
   public static final Distance PREP_EXCHANGE_HEIGHT = Units.Inches.of(0);
   public static final Distance PREP_TIPPED_UP_2_LAYERS_HEIGHT = Units.Inches.of(15);
   public static final Distance PREP_TIPPED_UP_SCALE_HEIGHT = Units.Inches.of(12);
@@ -69,24 +71,24 @@ public class ConstPositional {
     FORK_CONFIG.CurrentLimits.SupplyCurrentLowerTime = 1;
 
     WEST_LIFT_CONFIG.MotorOutput.NeutralMode = NeutralModeValue.Brake;
-    WEST_LIFT_CONFIG.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
+    WEST_LIFT_CONFIG.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
     WEST_LIFT_CONFIG.SoftwareLimitSwitch.ForwardSoftLimitEnable = true;
-    WEST_LIFT_CONFIG.SoftwareLimitSwitch.ForwardSoftLimitThreshold = Units.Inches.of(29.5).in(Units.Inches);
+    WEST_LIFT_CONFIG.SoftwareLimitSwitch.ForwardSoftLimitThreshold = Units.Inches.of(80).in(Units.Inches);
     WEST_LIFT_CONFIG.SoftwareLimitSwitch.ReverseSoftLimitEnable = true;
     WEST_LIFT_CONFIG.SoftwareLimitSwitch.ReverseSoftLimitThreshold = Units.Inches.of(0).in(Units.Inches);
     WEST_LIFT_CONFIG.Slot0.GravityType = GravityTypeValue.Elevator_Static;
-    WEST_LIFT_CONFIG.Slot0.kP = 1.75;
+    WEST_LIFT_CONFIG.Slot0.kP = 0;
     WEST_LIFT_CONFIG.Slot0.kI = 0;
     WEST_LIFT_CONFIG.Slot0.kD = 0;
-    WEST_LIFT_CONFIG.Slot0.kS = 0.37;
-    WEST_LIFT_CONFIG.Slot0.kG = 0.1;
+    WEST_LIFT_CONFIG.Slot0.kS = 0;
+    WEST_LIFT_CONFIG.Slot0.kG = 0;
     WEST_LIFT_CONFIG.Slot0.StaticFeedforwardSign = StaticFeedforwardSignValue.UseClosedLoopSign;
 
-    WEST_LIFT_CONFIG.Feedback.SensorToMechanismRatio = 1.0 / ((12.0 / 48.0) * (24.0 / 60.0) * (1.751 * Math.PI));
+    WEST_LIFT_CONFIG.Feedback.SensorToMechanismRatio = 1.0 / ((12.0 / 56.0) * (2.256 * Math.PI));
 
     WEST_LIFT_CONFIG.MotionMagic.MotionMagicCruiseVelocity = 0;
     WEST_LIFT_CONFIG.MotionMagic.MotionMagicAcceleration = 0;
-    WEST_LIFT_CONFIG.MotionMagic.MotionMagicExpo_kV = 0.2;
+    WEST_LIFT_CONFIG.MotionMagic.MotionMagicExpo_kV = 0;
     WEST_LIFT_CONFIG.MotionMagic.MotionMagicExpo_kA = 0.00;
     WEST_LIFT_CONFIG.CurrentLimits.SupplyCurrentLimitEnable = true;
     WEST_LIFT_CONFIG.CurrentLimits.SupplyCurrentLowerLimit = 30;
@@ -94,24 +96,24 @@ public class ConstPositional {
     WEST_LIFT_CONFIG.CurrentLimits.SupplyCurrentLowerTime = 1;
 
     EAST_LIFT_CONFIG.MotorOutput.NeutralMode = NeutralModeValue.Brake;
-    EAST_LIFT_CONFIG.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
+    EAST_LIFT_CONFIG.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
     EAST_LIFT_CONFIG.SoftwareLimitSwitch.ForwardSoftLimitEnable = true;
-    EAST_LIFT_CONFIG.SoftwareLimitSwitch.ForwardSoftLimitThreshold = Units.Inches.of(29.5).in(Units.Inches);
+    EAST_LIFT_CONFIG.SoftwareLimitSwitch.ForwardSoftLimitThreshold = Units.Inches.of(80).in(Units.Inches);
     EAST_LIFT_CONFIG.SoftwareLimitSwitch.ReverseSoftLimitEnable = true;
     EAST_LIFT_CONFIG.SoftwareLimitSwitch.ReverseSoftLimitThreshold = Units.Inches.of(0).in(Units.Inches);
     EAST_LIFT_CONFIG.Slot0.GravityType = GravityTypeValue.Elevator_Static;
-    EAST_LIFT_CONFIG.Slot0.kP = 1.75;
+    EAST_LIFT_CONFIG.Slot0.kP = 0;
     EAST_LIFT_CONFIG.Slot0.kI = 0;
     EAST_LIFT_CONFIG.Slot0.kD = 0;
-    EAST_LIFT_CONFIG.Slot0.kS = 0.37;
-    EAST_LIFT_CONFIG.Slot0.kG = 0.1;
+    EAST_LIFT_CONFIG.Slot0.kS = 0;
+    EAST_LIFT_CONFIG.Slot0.kG = 0;
     EAST_LIFT_CONFIG.Slot0.StaticFeedforwardSign = StaticFeedforwardSignValue.UseClosedLoopSign;
 
-    EAST_LIFT_CONFIG.Feedback.SensorToMechanismRatio = 1.0 / ((12.0 / 48.0) * (24.0 / 60.0) * (1.751 * Math.PI));
+    EAST_LIFT_CONFIG.Feedback.SensorToMechanismRatio = 1.0 / ((12.0 / 56.0) * (2.256 * Math.PI));
 
     EAST_LIFT_CONFIG.MotionMagic.MotionMagicCruiseVelocity = 0;
     EAST_LIFT_CONFIG.MotionMagic.MotionMagicAcceleration = 0;
-    EAST_LIFT_CONFIG.MotionMagic.MotionMagicExpo_kV = 0.2;
+    EAST_LIFT_CONFIG.MotionMagic.MotionMagicExpo_kV = 0;
     EAST_LIFT_CONFIG.MotionMagic.MotionMagicExpo_kA = 0.00;
     EAST_LIFT_CONFIG.CurrentLimits.SupplyCurrentLimitEnable = true;
     EAST_LIFT_CONFIG.CurrentLimits.SupplyCurrentLowerLimit = 30;
@@ -131,7 +133,7 @@ public class ConstPositional {
     INTAKE_PIVOT_CONFIG.Slot0.kS = 0;
     INTAKE_PIVOT_CONFIG.Slot0.kG = 0;
     INTAKE_PIVOT_CONFIG.Slot0.StaticFeedforwardSign = StaticFeedforwardSignValue.UseClosedLoopSign;
-    INTAKE_PIVOT_CONFIG.Feedback.SensorToMechanismRatio = 0;
+    INTAKE_PIVOT_CONFIG.Feedback.SensorToMechanismRatio = 1.0 / ((12.0 / 84.0) * (30.0 / 80.0) * (22.0 / 48.0));
     INTAKE_PIVOT_CONFIG.MotionMagic.MotionMagicCruiseVelocity = 0;
     INTAKE_PIVOT_CONFIG.MotionMagic.MotionMagicAcceleration = 0;
     INTAKE_PIVOT_CONFIG.MotionMagic.MotionMagicExpo_kV = 0;

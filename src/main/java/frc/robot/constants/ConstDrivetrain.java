@@ -56,28 +56,28 @@ public class ConstDrivetrain {
   public static final Time ROTATION_DELAY = Seconds.of(0.5);
 
   // TODO: Swoffsets
-  public static final Angle FRONT_LEFT_ABS_ENCODER_OFFSET = Rotations.of(-0.3818359375);
-  public static final Angle FRONT_RIGHT_ABS_ENCODER_OFFSET = Rotations.of(0.06298828125);
-  public static final Angle BACK_LEFT_ABS_ENCODER_OFFSET = Rotations.of(0.137939453125);
-  public static final Angle BACK_RIGHT_ABS_ENCODER_OFFSET = Rotations.of(0.337890625);
+  public static final Angle FRONT_LEFT_ABS_ENCODER_OFFSET = Rotations.of(0.29443359375);
+  public static final Angle FRONT_RIGHT_ABS_ENCODER_OFFSET = Rotations.of(0.048828125);
+  public static final Angle BACK_LEFT_ABS_ENCODER_OFFSET = Rotations.of(0.270751953125);
+  public static final Angle BACK_RIGHT_ABS_ENCODER_OFFSET = Rotations.of(0.288818359375);
 
   public static class PRACTICE_BOT {
     // TODO: Swoffsets
     public static final Angle FRONT_LEFT_ABS_ENCODER_OFFSET = Rotations.of(-0.199462890625);
-    public static final Angle FRONT_RIGHT_ABS_ENCODER_OFFSET = Rotations.of(0.143798828125);
-    public static final Angle BACK_LEFT_ABS_ENCODER_OFFSET = Rotations.of(0.06298828125);
-    public static final Angle BACK_RIGHT_ABS_ENCODER_OFFSET = Rotations.of(-0.380126953125);
+    public static final Angle FRONT_RIGHT_ABS_ENCODER_OFFSET = Rotations.of(0.474365234375);
+    public static final Angle BACK_LEFT_ABS_ENCODER_OFFSET = Rotations.of(-0.447265625);
+    public static final Angle BACK_RIGHT_ABS_ENCODER_OFFSET = Rotations.of(-0.3193359375);
   }
 
   public static final double SLOW_MODE_MULTIPLIER = 0.5;
 
   // Physical dimensions
   // TODO: Confirm Gear Ratios
-  public static Ratios GEAR_RATIOS = new Ratios(12.8, 6.122448979591837, 3.5714285714285716);
+  public static Ratios GEAR_RATIOS = new Ratios(12.1, 6.821052631578947, 5.4);;
 
   // TODO: Replace with actual measurement
   public static Distance WHEEL_DIAMETER = Inches.of(4.0);
-  public static Distance MODULE_OFFSET_LOCATIONS = Inches.of(11.25);
+  public static Distance MODULE_OFFSET_LOCATIONS = ModuleLocations.frame27x27;
 
   /**
    * Follow the instructions in <a href=
@@ -112,7 +112,7 @@ public class ConstDrivetrain {
   // TODO: Replace with actual measurement
   public static final boolean INVERT_LEFT_SIDE_DRIVE = false;
   public static final boolean INVERT_RIGHT_SIDE_DRIVE = true;
-  public static final boolean INVERT_STEER = false;
+  public static final boolean INVERT_STEER = true;
   public static final boolean INVERT_STEER_ENCODER = false;
 
   // -- CONFIGS --
@@ -154,7 +154,7 @@ public class ConstDrivetrain {
     STEER_CONFIG.kI = 0.0;
     STEER_CONFIG.kD = 0.5;
     STEER_CONFIG.kS = 0.1;
-    STEER_CONFIG.kV = 1.59;
+    STEER_CONFIG.kV = 1.16;
     STEER_CONFIG.kA = 0.0;
     STEER_CONFIG.StaticFeedforwardSign = StaticFeedforwardSignValue.UseClosedLoopSign;
   }
