@@ -31,12 +31,19 @@ public record ChoreoTraj(
 	    new Pose2d(3.573, 6.052, Rotation2d.fromRadians(0)),
 	    new Pose2d(3.573, 3.052, Rotation2d.fromRadians(0))
 	);
+	public static final ChoreoTraj example = new ChoreoTraj(
+	    "example",
+	    OptionalInt.empty(),
+	    4.52371,
+	    new Pose2d(4.156, 0.727, Rotation2d.fromRadians(-1.571)),
+	    new Pose2d(7.881, 3.834, Rotation2d.fromRadians(-1.591))
+	);
 	public static final ChoreoTraj NonExchangeStartingLineSwitch = new ChoreoTraj(
 	    "NonExchangeStartingLineSwitch",
 	    OptionalInt.empty(),
-	    3.54331,
-	    new Pose2d(3.983, 7.223, Rotation2d.fromRadians(1.571)),
-	    new Pose2d(8.303, 4.04, Rotation2d.fromRadians(1.571))
+	    1.10956,
+	    new Pose2d(0.406, 2.413, Rotation2d.fromRadians(0)),
+	    new Pose2d(3.175, 2.413, Rotation2d.fromRadians(0))
 	);
 	public static final ChoreoTraj NonExchangeSwitchPowerCubeZone = new ChoreoTraj(
 	    "NonExchangeSwitchPowerCubeZone",
@@ -45,6 +52,13 @@ public record ChoreoTraj(
 	    new Pose2d(3.175, 2.413, Rotation2d.fromRadians(0)),
 	    new Pose2d(2.083, 4.115, Rotation2d.fromRadians(0))
 	);
+	public static final ChoreoTraj NonExchangePowerCubeZoneSwitch = new ChoreoTraj(
+	    "NonExchangePowerCubeZoneSwitch",
+	    OptionalInt.empty(),
+	    1.38531,
+	    new Pose2d(2.083, 4.115, Rotation2d.fromRadians(0)),
+	    new Pose2d(3.175, 2.413, Rotation2d.fromRadians(0))
+	);
 
     /**
      * A map between trajectory names and their corresponding data.
@@ -52,8 +66,10 @@ public record ChoreoTraj(
      */
     public static final Map<String, ChoreoTraj> ALL_TRAJECTORIES = Map.ofEntries(
     	Map.entry("AutoPIDTuning", AutoPIDTuning),
+		Map.entry("example", example),
 		Map.entry("NonExchangeStartingLineSwitch", NonExchangeStartingLineSwitch),
-		Map.entry("NonExchangeSwitchPowerCubeZone", NonExchangeSwitchPowerCubeZone)
+		Map.entry("NonExchangeSwitchPowerCubeZone", NonExchangeSwitchPowerCubeZone),
+		Map.entry("NonExchangePowerCubeZoneSwitch", NonExchangePowerCubeZoneSwitch)
     );
 
     /**
