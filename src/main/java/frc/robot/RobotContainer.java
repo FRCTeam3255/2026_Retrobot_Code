@@ -9,11 +9,6 @@ import static frc.robot.constants.ConstStateMachine.RobotStates.HAS_POWER_CUBE;
 import static frc.robot.constants.ConstStateMachine.RobotStates.INTAKING;
 import static frc.robot.constants.ConstStateMachine.RobotStates.NONE;
 import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_CLIMB;
-import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_EXCHANGE;
-import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_INTAKE_LV1;
-import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_INTAKE_LV2;
-import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_INTAKE_LV3;
-import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_INTAKE_PORTAL;
 import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_LEVELED_2_LAYERS;
 import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_LEVELED_SCALE;
 import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_SWITCH;
@@ -32,6 +27,7 @@ import choreo.auto.AutoFactory;
 import edu.wpi.first.epilogue.Logged;
 import edu.wpi.first.epilogue.NotLogged;
 import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.wpilibj.RobotController;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -122,8 +118,8 @@ public class RobotContainer {
     conDriver.btn_North.whileTrue(new ResetPose());
 
     // conDriver.btn_North
-    //     .onTrue(NONE.TRY())
-    //     .onFalse(NONE.TRY());
+    // .onTrue(NONE.TRY())
+    // .onFalse(NONE.TRY());
 
     conDriver.btn_LeftTrigger
         .whileTrue(INTAKING.TRY())
@@ -131,7 +127,6 @@ public class RobotContainer {
 
     conDriver.btn_RightTrigger
         .whileTrue(SCORING.TRY());
-        
 
     conDriver.btn_Back
         .onTrue(PREP_CLIMB.TRY());
@@ -159,25 +154,25 @@ public class RobotContainer {
         .onTrue(PREP_TIPPED_UP_SCALE.TRY());
 
     // conDriver.btn_Y
-    //     .onTrue(PREP_INTAKE_LV3.TRY());
+    // .onTrue(PREP_INTAKE_LV3.TRY());
 
     conDriver.btn_B
         .onTrue(PREP_LEVELED_SCALE.TRY());
 
     // conDriver.btn_B
-    //     .onTrue(PREP_INTAKE_LV2.TRY());
+    // .onTrue(PREP_INTAKE_LV2.TRY());
 
     conDriver.btn_X
         .onTrue(PREP_SWITCH.TRY());
 
     // conDriver.btn_X
-    //     .onTrue(PREP_INTAKE_PORTAL.TRY());
+    // .onTrue(PREP_INTAKE_PORTAL.TRY());
 
     conDriver.btn_A
         .onTrue(PREP_TIPPED_DOWN_SCALE.TRY());
 
     // conDriver.btn_A
-    //     .onTrue(PREP_INTAKE_LV1.TRY());
+    // .onTrue(PREP_INTAKE_LV1.TRY());
 
     conDriver.btn_LeftStick
         .onTrue(HAS_POWER_CUBE.TRY());
@@ -239,6 +234,27 @@ public class RobotContainer {
           pathEndPose = path.endPoseBlue();
           driverStateMachineInstance.setDriverState(DriverState.CHOREO);
         }));
+  }
+
+  Command Score(ChoreoTraj scoringPath, Command prepPreset, Time scoreTime, Time preppingTime) {
+    return Commands.sequence(
+        Commands.runOnce(() -> stateMachineInstance.setState(RobotStates.HAS_POWER_CUBE)).asProxy(),
+        runPath(scoringPath).asProxy(),
+        prepPreset.asProxy().withTimeout(preppingTime),
+        SCORING.TRY().asProxy().withTimeout(scoreTime),
+        NONE.TRY().asProxy().withTimeout(0.001));
+  }
+
+  Command CollectAndScore(ChoreoTraj intakingPath, ChoreoTraj scoringPath, Command prepIntakePreset,
+      Command prepScorePreset, Time scoreTime, Time preppingTime) {
+    return Commands.sequence(
+        Commands.runOnce(() -> stateMachineInstance.setState(RobotStates.NONE)).asProxy(),
+        runPath(intakingPath).asProxy(),
+        prepIntakePreset.asProxy().withTimeout(preppingTime),
+        runPath(scoringPath).asProxy(),
+        prepScorePreset.asProxy().withTimeout(preppingTime),
+        SCORING.TRY().asProxy().withTimeout(scoreTime),
+        NONE.TRY().asProxy().withTimeout(0.001));
   }
 
   public Command getAutonomousCommand() {
