@@ -18,17 +18,17 @@ import edu.wpi.first.units.measure.Distance;
 public class ConstPositional {
   public static final double STOP = 0;
 
-  public static final Distance PREP_SWITCH = Units.Inches.of(40); // TODO:GET ACTUAL VALUE
+  public static final Distance PREP_SWITCH = Units.Inches.of(20); // TODO:GET ACTUAL VALUE
   public static final double FORK_OUT = 0.2;
   public static final Distance CLIMB = Units.Inches.of(6);
   public static final Distance PREP_CLIMB = Units.Inches.of(79); // TODO:GET ACTUAL VALUE
   public static final Distance PREP_EXCHANGE_HEIGHT = Units.Inches.of(0);
-  public static final Distance PREP_TIPPED_UP_2_LAYERS_HEIGHT = Units.Inches.of(15);
-  public static final Distance PREP_TIPPED_UP_SCALE_HEIGHT = Units.Inches.of(12);
-  public static final Distance PREP_TIPPED_DOWN_SCALE_HEIGHT = Units.Inches.of(28.5);
-  public static final Distance PREP_LEVELED_2_LAYERS_HEIGHT = Units.Inches.of(5);
-  public static final Distance PREP_TIPPED_DOWN_2_LAYERS_HEIGHT = Units.Inches.of(5);
-  public static final Distance PREP_SCALE_HEIGHT = Units.Inches.of(5);
+  public static final Distance PREP_TIPPED_UP_2_LAYERS_HEIGHT = Units.Inches.of(79);
+  public static final Distance PREP_TIPPED_UP_SCALE_HEIGHT = Units.Inches.of(70);
+  public static final Distance PREP_TIPPED_DOWN_SCALE_HEIGHT = Units.Inches.of(50);
+  public static final Distance PREP_LEVELED_2_LAYERS_HEIGHT = Units.Inches.of(71);
+  public static final Distance PREP_TIPPED_DOWN_2_LAYERS_HEIGHT = Units.Inches.of(61);
+  public static final Distance PREP_SCALE_HEIGHT = Units.Inches.of(60);
 
   public static final Angle PIVOT_ZERO = Units.Degrees.of(0);
   public static final Angle PREP_BUDDY_CLIMB_ANGLE = Units.Degrees.of(70);
