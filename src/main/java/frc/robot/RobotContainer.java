@@ -9,11 +9,6 @@ import static frc.robot.constants.ConstStateMachine.RobotStates.HAS_POWER_CUBE;
 import static frc.robot.constants.ConstStateMachine.RobotStates.INTAKING;
 import static frc.robot.constants.ConstStateMachine.RobotStates.NONE;
 import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_CLIMB;
-import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_EXCHANGE;
-import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_INTAKE_LV1;
-import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_INTAKE_LV2;
-import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_INTAKE_LV3;
-import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_INTAKE_PORTAL;
 import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_LEVELED_2_LAYERS;
 import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_LEVELED_SCALE;
 import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_SWITCH;
@@ -32,6 +27,8 @@ import choreo.auto.AutoFactory;
 import edu.wpi.first.epilogue.Logged;
 import edu.wpi.first.epilogue.NotLogged;
 import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.units.Units;
+import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.wpilibj.RobotController;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -193,7 +190,7 @@ public class RobotContainer {
   public void configAutonomous() {
     autoFactory = new AutoFactory(
         drivetrainInstance::getPose, // A function that returns the current robot pose
-        drivetrainInstance::resetPose, // A function that resets the current robot pose to the provided Pose2d
+        drivetrainInstance::resetAutoPose, // A function that resets the current robot pose to the provided Pose2d
         drivetrainInstance::followTrajectory, // The drive subsystem trajectory follower
         true, // If alliance flipping should be enabled
         driverStateMachineInstance // The drive subsystem
@@ -201,24 +198,28 @@ public class RobotContainer {
 
     Command AutoPIDTuning = Commands.sequence(runPath(ChoreoTraj.AutoPIDTuning));
     Command DoNothing = Commands.none();
+    Command NonExchangeSidePreloadSwitch = Commands.sequence(
+        Score(ChoreoTraj.NonExchangeStartingLineSwitch,
+            PREP_SWITCH.TRY(),
+            Units.Seconds.of(1),
+            Units.Seconds.of(5)));
 
     // Example: Add autonomous routines to the chooser
     // Add more autonomous routines as needed, e.g.:
     // autoChooser.addOption("Score and Leave", runPath("ScoreAndLeave"));
     autoChooser.setDefaultOption("Do Nothing", DoNothing);
     autoChooser.addOption("AutoPIDTuning", AutoPIDTuning);
-
+    autoChooser.addOption("NonExchangeSidePreloadSwitch", NonExchangeSidePreloadSwitch);
     // make our entries name
     final Map<Command, ChoreoTraj> autoStartingPoses = Map.ofEntries(
         // Example
         // TODO: update DoNotiong Path match your actual field
         Map.entry(DoNothing, ChoreoTraj.AutoPIDTuning),
+        Map.entry(NonExchangeSidePreloadSwitch, ChoreoTraj.NonExchangeStartingLineSwitch),
         Map.entry(AutoPIDTuning, ChoreoTraj.AutoPIDTuning));
 
     // enter which we want to do based on name
-    autoChooser.onChange(selectedAuto ->
-
-    {
+    autoChooser.onChange(selectedAuto -> {
       ChoreoTraj startingPose = autoStartingPoses.get(selectedAuto);
       // if there is a starting pose, reset to it
       if (startingPose != null) { // Run even when disabled
@@ -230,6 +231,15 @@ public class RobotContainer {
     SmartDashboard.putData("Auto Chooser", autoChooser);
   }
 
+  Command Score(ChoreoTraj scoringPath, Command prepScoring, Time prepScoringTimeout, Time scoringTimeout) {
+    return Commands.sequence(
+        Commands.runOnce(() -> stateMachineInstance.setState(RobotStates.HAS_POWER_CUBE)).asProxy(),
+        runPath(scoringPath).asProxy(),
+        prepScoring.asProxy().withTimeout(prepScoringTimeout),
+        SCORING.TRY().asProxy().withTimeout(scoringTimeout),
+        NONE.TRY().asProxy().withTimeout(Units.Seconds.of(0.0001)));
+  }
+
   public Command runPath(ChoreoTraj path) {
     return autoFactory.trajectoryCmd(path.name()).asProxy()
         .alongWith(Commands.runOnce(() -> {
@@ -238,6 +248,18 @@ public class RobotContainer {
           pathEndPose = path.endPoseBlue();
           driverStateMachineInstance.setDriverState(DriverState.CHOREO);
         }));
+  }
+
+  Command CollectAndScore(ChoreoTraj intakingPath, ChoreoTraj scoringPath, Command prepIntakePreset,
+      Command prepScorePreset, Time scoreTime, Time preppingTime) {
+    return Commands.sequence(
+        Commands.runOnce(() -> stateMachineInstance.setState(RobotStates.NONE)).asProxy(),
+        runPath(intakingPath).asProxy(),
+        prepIntakePreset.asProxy().withTimeout(preppingTime),
+        runPath(scoringPath).asProxy(),
+        prepScorePreset.asProxy().withTimeout(preppingTime),
+        SCORING.TRY().asProxy().withTimeout(scoreTime),
+        NONE.TRY().asProxy().withTimeout(0.001));
   }
 
   public Command getAutonomousCommand() {
