@@ -113,6 +113,7 @@ public class ConstDrivetrain {
   public static final boolean INVERT_LEFT_SIDE_DRIVE = false;
   public static final boolean INVERT_RIGHT_SIDE_DRIVE = true;
   public static final boolean INVERT_STEER = true;
+  public static final boolean INVERT_STEER = true;
   public static final boolean INVERT_STEER_ENCODER = false;
 
   // -- CONFIGS --

@@ -1,4 +1,4 @@
-
+// spotless:off
 package frc.robot.constants;
 
 import edu.wpi.first.math.geometry.Pose2d;
@@ -6,10 +6,10 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import java.util.Map;
 import java.util.OptionalInt;
 
-// If these imports cause errors because you're not using ChoreoLib,
-// turn off "Include ChoreoLib-specific Helpers" in Choreo's codegen settings.
 import choreo.auto.AutoRoutine;
 import choreo.auto.AutoTrajectory;
+// If the 2 imports above cause errors because you're not using ChoreoLib,
+// turn off "Include ChoreoLib-specific Helpers" in Choreo's codegen settings.
 
 /**
  * A class containing the name, start pose, end pose, and total time of every Choreo trajectory.
@@ -24,20 +24,52 @@ public record ChoreoTraj(
     Pose2d initialPoseBlue,
     Pose2d endPoseBlue
 ) {
+    public static final ChoreoTraj NonExchangePowerCubeZoneSwitch = new ChoreoTraj(
+        "NonExchangePowerCubeZoneSwitch",
+        OptionalInt.empty(),
+        1.38531,
+        new Pose2d(2.0828, 4.1148, Rotation2d.fromRadians(0)),
+        new Pose2d(3.175, 2.413, Rotation2d.fromRadians(0))
+    );
+    public static final ChoreoTraj example = new ChoreoTraj(
+        "example",
+        OptionalInt.empty(),
+        4.52371,
+        new Pose2d(4.15594, 0.72671, Rotation2d.fromRadians(-1.5708)),
+        new Pose2d(7.8807, 3.83429, Rotation2d.fromRadians(-1.5911))
+    );
     public static final ChoreoTraj AutoPIDTuning = new ChoreoTraj(
-	    "AutoPIDTuning",
-	    OptionalInt.empty(),
-	    1.15674,
-	    new Pose2d(3.573, 6.052, Rotation2d.fromRadians(0)),
-	    new Pose2d(3.573, 3.052, Rotation2d.fromRadians(0))
-	);
+        "AutoPIDTuning",
+        OptionalInt.empty(),
+        1.15674,
+        new Pose2d(3.57341, 6.05182, Rotation2d.fromRadians(0)),
+        new Pose2d(3.57341, 3.05182, Rotation2d.fromRadians(0))
+    );
+    public static final ChoreoTraj NonExchangeSwitchPowerCubeZone = new ChoreoTraj(
+        "NonExchangeSwitchPowerCubeZone",
+        OptionalInt.empty(),
+        1.17192,
+        new Pose2d(3.175, 2.413, Rotation2d.fromRadians(0)),
+        new Pose2d(2.0828, 4.1148, Rotation2d.fromRadians(0))
+    );
+    public static final ChoreoTraj NonExchangeStartingLineSwitch = new ChoreoTraj(
+        "NonExchangeStartingLineSwitch",
+        OptionalInt.empty(),
+        1.10956,
+        new Pose2d(0.4064, 2.413, Rotation2d.fromRadians(0)),
+        new Pose2d(3.175, 2.413, Rotation2d.fromRadians(0))
+    );
 
     /**
      * A map between trajectory names and their corresponding data.
      * This allows for trajectory data to be looked up with strings during runtime.
      */
     public static final Map<String, ChoreoTraj> ALL_TRAJECTORIES = Map.ofEntries(
-    	Map.entry("AutoPIDTuning", AutoPIDTuning)
+        Map.entry("NonExchangePowerCubeZoneSwitch", NonExchangePowerCubeZoneSwitch),
+        Map.entry("example", example),
+        Map.entry("AutoPIDTuning", AutoPIDTuning),
+        Map.entry("NonExchangeSwitchPowerCubeZone", NonExchangeSwitchPowerCubeZone),
+        Map.entry("NonExchangeStartingLineSwitch", NonExchangeStartingLineSwitch)
     );
 
     /**
@@ -64,3 +96,4 @@ public record ChoreoTraj(
         return routine.trajectory(this.name);
     }
 }
+// spotless:on
