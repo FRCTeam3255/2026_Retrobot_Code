@@ -6,7 +6,6 @@ package frc.robot.subsystems;
 
 import static edu.wpi.first.units.Units.Degrees;
 
-import java.util.function.DoubleSupplier;
 import com.ctre.phoenix6.configs.CANcoderConfiguration;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.hardware.TalonFX;
@@ -17,6 +16,7 @@ import com.ctre.phoenix6.swerve.SwerveModuleConstants.SteerFeedbackType;
 import com.ctre.phoenix6.swerve.SwerveModuleConstants.SteerMotorArrangement;
 import com.ctre.phoenix6.swerve.SwerveModuleConstantsFactory;
 import com.frcteam3255.components.swerve.SN_SuperSwerveV2;
+
 import choreo.trajectory.SwerveSample;
 import edu.wpi.first.epilogue.Logged;
 import edu.wpi.first.math.controller.ProfiledPIDController;
@@ -227,6 +227,12 @@ public class Drivetrain extends SN_SuperSwerveV2 {
     resetPose(pose);
     resetYawValue = pose.getRotation().getMeasure();
     getPigeon2().setYaw(resetYawValue);
+    setDriveRotation(resetYawValue);
+  }
+
+  public void resetAutoPose(Pose2d pose) {
+    resetPose(pose);
+    resetYawValue = pose.getRotation().getMeasure();
     setDriveRotation(resetYawValue);
   }
 
