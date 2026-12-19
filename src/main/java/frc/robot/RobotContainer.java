@@ -90,7 +90,7 @@ public class RobotContainer {
           conDriver.axis_LeftY,
           conDriver.axis_LeftX,
           conDriver.axis_RightX,
-          conDriver.btn_RightBumper),
+          conDriver.btn_RightBumper.or(() -> positionalInstance.getLiftPosition().gte(Units.Inches.of(35)))),
       Set.of(driverStateMachineInstance));
 
   Command EXAMPLE_POSE_DRIVE = new DeferredCommand(

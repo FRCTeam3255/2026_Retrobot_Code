@@ -4,6 +4,9 @@
 
 package frc.robot.subsystems;
 
+import static edu.wpi.first.units.Units.Inches;
+import static edu.wpi.first.units.Units.OunceForce;
+
 import com.ctre.phoenix6.controls.Follower;
 import com.ctre.phoenix6.controls.MotionMagicExpoVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
@@ -42,6 +45,13 @@ public class Positional extends SubsystemBase {
     forkLiftPivot.getConfigurator().apply(ConstPositional.FORK_CONFIG);
     intakePivot.getConfigurator().apply(ConstPositional.INTAKE_PIVOT_CONFIG);
   }
+
+ public double getSlowModeMultiplyer(){
+  double mult = 0.5;
+  mult = mult / (getLiftPosition().in(Inches) / 80 + 1.2);
+  
+  return mult;
+ }
 
   public void setLiftPosition(Distance height) {
     elevatorWestLeader.setControl(elevatorPositionRequest.withPosition(height.in(Units.Inches)));
