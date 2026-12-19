@@ -127,13 +127,14 @@ public class RobotContainer {
         .onFalse(NONE.TRY());
 
     conDriver.btn_RightTrigger
-        .whileTrue(SCORING.TRY());
+        .whileTrue(SCORING.TRY())
+        .onFalse(NONE.TRY());
 
     conDriver.btn_Back
         .onTrue(PREP_CLIMB.TRY());
 
-    conDriver.btn_RightBumper
-        .onTrue(NONE.TRY());
+    // conDriver.btn_RightBumper
+    //     .onTrue(NONE.TRY());
 
     conDriver.btn_RightStick
         .onTrue(NONE.TRY())
