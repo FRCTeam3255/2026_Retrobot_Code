@@ -29,7 +29,7 @@ public class ConstPositional {
   public static final Distance PREP_LEVELED_2_LAYERS_HEIGHT = Units.Inches.of(5);
   public static final Distance PREP_TIPPED_DOWN_2_LAYERS_HEIGHT = Units.Inches.of(5);
   public static final Distance PREP_SCALE_HEIGHT = Units.Inches.of(5);
-  public static final double LIFT_DETECTION_TOLERANCE = (.5);
+  public static final Distance LIFT_DETECTION_TOLERANCE = Units.Inches.of(.5);
 
   public static final Angle PIVOT_ZERO = Units.Degrees.of(0);
   public static final Angle PIVOT_CUBE_COLLECTED = Units.Degrees.of(0);

@@ -58,7 +58,7 @@ public class Positional extends SubsystemBase {
 
   public boolean isLiftAtDesiredPosition() {
     return (getLiftPosition().isNear(elevatorLiftLastDesiredPosition,
-        Units.Inches.of(ConstPositional.LIFT_DETECTION_TOLERANCE)));
+        (ConstPositional.LIFT_DETECTION_TOLERANCE)));
   }
 
   public void setForkLiftPivotDegrees(Angle degrees) {
