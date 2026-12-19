@@ -14,6 +14,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.RobotContainer;
 import frc.robot.constants.ConstDrivetrain;
 import frc.robot.constants.ConstField;
+import frc.robot.constants.ConstPositional;
 import frc.robot.subsystems.DriverStateMachine.DriverState;
 import frc.robot.subsystems.Drivetrain;
 
@@ -48,7 +49,7 @@ public class DriveManual extends Command {
         rotationXAxis,
         slowMode,
         ConstField.isRedAlliance(),
-        ConstDrivetrain.SLOW_MODE_MULTIPLIER,
+        RobotContainer.positionalInstance.getSlowModeMultiplyer(),
         ConstDrivetrain.REAL_DRIVE_SPEED,
         ConstDrivetrain.TURN_SPEED);
 
