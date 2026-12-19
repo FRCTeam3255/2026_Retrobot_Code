@@ -17,8 +17,6 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.DeviceIDs;
 import frc.robot.Robot;
 import frc.robot.constants.ConstPositional;
-import com.frcteam3255.components.swerve.SN_SuperSwerveV2;
-
 
 @Logged
 public class Positional extends SubsystemBase {
@@ -58,8 +56,9 @@ public class Positional extends SubsystemBase {
     return Units.Inches.of(elevatorWestLeader.getPosition().getValueAsDouble());
   }
 
-  public boolean isLiftAtDesiredPosition(){
-    return (getLiftPosition().isNear(elevatorLiftLastDesiredPosition, Units.Inches.of(.5)));
+  public boolean isLiftAtDesiredPosition() {
+    return (getLiftPosition().isNear(elevatorLiftLastDesiredPosition,
+        Units.Inches.of(ConstPositional.LIFT_DETECTION_TOLERANCE)));
   }
 
   public void setForkLiftPivotDegrees(Angle degrees) {
