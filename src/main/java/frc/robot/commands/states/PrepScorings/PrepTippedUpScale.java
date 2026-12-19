@@ -11,7 +11,8 @@ public class PrepTippedUpScale extends BasePrepScoring {
   /** Creates a new PrepTippedUpScale. */
   public PrepTippedUpScale() {
     // Use addRequirements() here to declare subsystem dependencies.
-    super(ConstPositional.PREP_TIPPED_UP_SCALE_HEIGHT);
+    super(ConstPositional.PREP_TIPPED_UP_SCALE_HEIGHT, ConstPositional.PREP_TIPPED_UP_SCALE_ANGLE);
+
   }
 
 }

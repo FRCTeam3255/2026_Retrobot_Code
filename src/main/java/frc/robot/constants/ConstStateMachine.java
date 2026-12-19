@@ -10,7 +10,9 @@ import frc.robot.commands.states.Climbing;
 import frc.robot.commands.states.HasPowerCube;
 import frc.robot.commands.states.Intaking;
 import frc.robot.commands.states.None;
+import frc.robot.commands.states.PrepBuddyClimb;
 import frc.robot.commands.states.PrepClimb;
+import frc.robot.commands.states.RetractBuddyClimb;
 import frc.robot.commands.states.Scoring;
 import frc.robot.commands.states.PrepIntakings.PrepIntakeLV1;
 import frc.robot.commands.states.PrepIntakings.PrepIntakeLV2;
@@ -47,7 +49,10 @@ public final class ConstStateMachine {
     HAS_POWER_CUBE(HasPowerCube::new),
     PREP_CLIMB(PrepClimb::new),
     CLIMBING(Climbing::new),
-    SCORING(Scoring::new);
+    SCORING(Scoring::new),
+    PREP_BUDDY_CLIMB(PrepBuddyClimb::new),
+    RETRACT_BUDDY_CLIMB(RetractBuddyClimb::new);
+
 
     public final Supplier<Command> commandFactory;
 
@@ -200,8 +205,19 @@ public final class ConstStateMachine {
 
           Map.entry(RobotStates.PREP_CLIMB, Set.of(
               RobotStates.NONE,
-              RobotStates.CLIMBING)),
+              RobotStates.CLIMBING,
+              RobotStates.PREP_BUDDY_CLIMB)),
 
           Map.entry(RobotStates.CLIMBING, Set.of(
-              RobotStates.PREP_CLIMB)));
+              RobotStates.PREP_CLIMB)),
+
+          Map.entry(RobotStates.PREP_BUDDY_CLIMB, Set.of(
+            RobotStates.NONE,
+            RobotStates.CLIMBING,
+            RobotStates.RETRACT_BUDDY_CLIMB)),
+
+          Map.entry(RobotStates.RETRACT_BUDDY_CLIMB, Set.of(
+            RobotStates.NONE
+          )));
+          
 }

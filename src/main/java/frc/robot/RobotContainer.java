@@ -8,6 +8,7 @@ import static frc.robot.constants.ConstStateMachine.RobotStates.CLIMBING;
 import static frc.robot.constants.ConstStateMachine.RobotStates.HAS_POWER_CUBE;
 import static frc.robot.constants.ConstStateMachine.RobotStates.INTAKING;
 import static frc.robot.constants.ConstStateMachine.RobotStates.NONE;
+import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_BUDDY_CLIMB;
 import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_CLIMB;
 import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_LEVELED_2_LAYERS;
 import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_LEVELED_SCALE;
@@ -16,6 +17,7 @@ import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_TIPPED_DOWN
 import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_TIPPED_DOWN_SCALE;
 import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_TIPPED_UP_2_LAYERS;
 import static frc.robot.constants.ConstStateMachine.RobotStates.PREP_TIPPED_UP_SCALE;
+import static frc.robot.constants.ConstStateMachine.RobotStates.RETRACT_BUDDY_CLIMB;
 import static frc.robot.constants.ConstStateMachine.RobotStates.SCORING;
 
 import java.util.Map;
@@ -64,6 +66,7 @@ public class RobotContainer {
   private AutoFactory autoFactory;
 
   private final SN_XboxController conDriver = new SN_XboxController(controllerIDs.DRIVER_USB);
+  private final SN_XboxController conOperator = new SN_XboxController(controllerIDs.OPERATOR_USB);
 
   public static final FreeSpin freeSpinInstance = new FreeSpin();
   private final FreeSpin loggedFreeSpinInstance = freeSpinInstance;
@@ -181,10 +184,23 @@ public class RobotContainer {
     hasPowerCubeTrigger
         .onTrue(HAS_POWER_CUBE.TRY());
 
+    
+
+    hasPowerCubeTrigger
+        .onTrue(HAS_POWER_CUBE.TRY());
+      
+      
+
+
   }
 
   private void configOperatorBindings() {
     // Add operator bindings here if needed
+conOperator.btn_B
+        .onTrue(PREP_BUDDY_CLIMB.TRY());
+
+        conOperator.btn_A
+      .onTrue(RETRACT_BUDDY_CLIMB.TRY());
   }
 
   public void configAutonomous() {

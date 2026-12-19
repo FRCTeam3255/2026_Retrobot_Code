@@ -10,6 +10,6 @@ import frc.robot.constants.ConstPositional;
 public class PrepLeveledScale extends BasePrepScoring {
   /** Creates a new PrepLeveledScale. */
   public PrepLeveledScale() {
-    super(ConstPositional.PREP_SCALE_HEIGHT);
+    super(ConstPositional.PREP_SCALE_HEIGHT, ConstPositional.PIVOT_ZERO);
   }
 }

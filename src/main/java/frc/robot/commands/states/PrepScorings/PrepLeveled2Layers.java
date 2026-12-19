@@ -10,6 +10,6 @@ import frc.robot.constants.ConstPositional;
 public class PrepLeveled2Layers extends BasePrepScoring {
   /** Creates a new PrepLeveled2Layers. */
   public PrepLeveled2Layers() {
-    super(ConstPositional.PREP_LEVELED_2_LAYERS_HEIGHT);
+    super(ConstPositional.PREP_LEVELED_2_LAYERS_HEIGHT, ConstPositional.PIVOT_ZERO);
   }
 }

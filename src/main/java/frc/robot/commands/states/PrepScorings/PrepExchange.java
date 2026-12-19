@@ -11,6 +11,6 @@ public class PrepExchange extends BasePrepScoring {
   /** Creates a new PrepExchange. */
   public PrepExchange() {
     // Use addRequirements() here to declare subsystem dependencies.
-    super(ConstPositional.PREP_EXCHANGE_HEIGHT);
+    super(ConstPositional.PREP_EXCHANGE_HEIGHT, ConstPositional.PIVOT_ZERO);
   }
 }
