@@ -56,6 +56,11 @@ public class Positional extends SubsystemBase {
     return Units.Inches.of(elevatorWestLeader.getPosition().getValueAsDouble());
   }
 
+  public boolean isLiftAtDesiredPosition() {
+    return (getLiftPosition().isNear(elevatorLiftLastDesiredPosition,
+        (ConstPositional.LIFT_DETECTION_TOLERANCE)));
+  }
+
   public void setForkLiftPivotDegrees(Angle degrees) {
     forkLiftPivot.setControl(forkLiftPositionRequest.withPosition(degrees));
     forkLiftLastDesiredAngle = degrees;
@@ -69,7 +74,10 @@ public class Positional extends SubsystemBase {
   }
 
   public void setIntakePivotDegrees(Angle degrees) {
-    intakePivot.setControl(intakePositionRequest.withPosition(degrees));
+    int slot = getIntakePivotDegrees().lte(intakePivotLastDesiredAngle) ? ConstPositional.INTAKE_PIVOT_SLOT_FAST
+        : ConstPositional.INTAKE_PIVOT_SLOT_SLOW;
+
+    intakePivot.setControl(intakePositionRequest.withPosition(degrees).withSlot(slot));
     intakePivotLastDesiredAngle = degrees;
   }
 
