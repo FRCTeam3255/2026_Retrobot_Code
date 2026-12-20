@@ -13,6 +13,7 @@ import edu.wpi.first.units.Units;
 import edu.wpi.first.units.measure.AngularAcceleration;
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Current;
+import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.DeviceIDs;
 import frc.robot.Robot;
@@ -54,13 +55,21 @@ public class FreeSpin extends SubsystemBase {
     Current intakeCurrent = intakeWestLeader.getSupplyCurrent().getValue();
     AngularVelocity intakeVelocity = intakeWestLeader.getVelocity().getValue();
     AngularAcceleration intakeAcceleration = intakeWestLeader.getAcceleration().getValue();
+    // Timer timer = new Timer();
 
     AngularAcceleration zero = Units.DegreesPerSecondPerSecond.of(0);
     if (intakeCurrent.gte(ConstFreeSpin.INTAKE_CUBE_CURRENT) &&
         intakeVelocity.lte(ConstFreeSpin.INTAKE_CUBE_VELOCITY) &&
         intakeAcceleration.lte(zero)) {
+      // timer.reset();
+      // timer.start();
+      // if (timer.hasElapsed(0.1)) {
       ifHasPowerCube = true;
+      // timer.stop();
       return true;
+      // } else {
+      // return false;
+      // }
     } else {
       ifHasPowerCube = false;
       return false;

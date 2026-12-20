@@ -21,6 +21,7 @@ public class HasPowerCube extends Command {
   public void initialize() {
     RobotContainer.positionalInstance.setLiftPosition(ConstPositional.ZERO);
     RobotContainer.freeSpinInstance.setIntakePercentOutput(ConstFreeSpin.HAS_POWER_CUBE_PERCENT_OUT);
+    RobotContainer.positionalInstance.setIntakePivotDegrees(ConstPositional.PIVOT_CUBE_COLLECTED);
 
 
   }

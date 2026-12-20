@@ -29,8 +29,11 @@ public class ConstPositional {
   public static final Distance PREP_LEVELED_2_LAYERS_HEIGHT = Units.Inches.of(71);
   public static final Distance PREP_TIPPED_DOWN_2_LAYERS_HEIGHT = Units.Inches.of(61);
   public static final Distance PREP_SCALE_HEIGHT = Units.Inches.of(60);
+  public static final Distance LIFT_DETECTION_TOLERANCE = Units.Inches.of(.5);
 
   public static final Angle PIVOT_ZERO = Units.Degrees.of(0);
+  public static final Angle PIVOT_CUBE_COLLECTED = Units.Degrees.of(90);
+  public static final Angle PIVOT_PREP_SCORING = Units.Degrees.of(173);
   public static final Angle PREP_BUDDY_CLIMB_ANGLE = Units.Degrees.of(70);
 
   public static final Distance ZERO = Units.Inches.of(0);
@@ -43,6 +46,9 @@ public class ConstPositional {
   public static TalonFXConfiguration EAST_LIFT_CONFIG = new TalonFXConfiguration();
   public static TalonFXConfiguration FORK_CONFIG = new TalonFXConfiguration();
   public static TalonFXConfiguration INTAKE_PIVOT_CONFIG = new TalonFXConfiguration();
+
+  public static int INTAKE_PIVOT_SLOT_SLOW = 1;
+  public static int INTAKE_PIVOT_SLOT_FAST = 0;
   static {
     // Configure TalonFXConfiguration objects here
     FORK_CONFIG.MotorOutput.NeutralMode = NeutralModeValue.Brake;
@@ -120,17 +126,27 @@ public class ConstPositional {
 
     INTAKE_PIVOT_CONFIG.MotorOutput.NeutralMode = NeutralModeValue.Brake;
     INTAKE_PIVOT_CONFIG.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
-    INTAKE_PIVOT_CONFIG.SoftwareLimitSwitch.ForwardSoftLimitEnable = true;
-    INTAKE_PIVOT_CONFIG.SoftwareLimitSwitch.ForwardSoftLimitThreshold = Units.Degrees.of(0).in(Units.Degrees);
-    INTAKE_PIVOT_CONFIG.SoftwareLimitSwitch.ReverseSoftLimitEnable = true;
+    INTAKE_PIVOT_CONFIG.SoftwareLimitSwitch.ForwardSoftLimitEnable = false;
+    INTAKE_PIVOT_CONFIG.SoftwareLimitSwitch.ForwardSoftLimitThreshold = Units.Degrees.of(90).in(Units.Degrees);
+    INTAKE_PIVOT_CONFIG.SoftwareLimitSwitch.ReverseSoftLimitEnable = false;
     INTAKE_PIVOT_CONFIG.SoftwareLimitSwitch.ReverseSoftLimitThreshold = Units.Degrees.of(0).in(Units.Degrees);
-    INTAKE_PIVOT_CONFIG.Slot0.GravityType = GravityTypeValue.Elevator_Static;
-    INTAKE_PIVOT_CONFIG.Slot0.kP = 0;
+
+    INTAKE_PIVOT_CONFIG.Slot0.GravityType = GravityTypeValue.Arm_Cosine;
+    INTAKE_PIVOT_CONFIG.Slot0.kP = 50;
     INTAKE_PIVOT_CONFIG.Slot0.kI = 0;
     INTAKE_PIVOT_CONFIG.Slot0.kD = 0;
-    INTAKE_PIVOT_CONFIG.Slot0.kS = 0;
-    INTAKE_PIVOT_CONFIG.Slot0.kG = 0;
+    INTAKE_PIVOT_CONFIG.Slot0.kS = 0.15;
+    INTAKE_PIVOT_CONFIG.Slot0.kG = 0.25;
     INTAKE_PIVOT_CONFIG.Slot0.StaticFeedforwardSign = StaticFeedforwardSignValue.UseClosedLoopSign;
+
+    INTAKE_PIVOT_CONFIG.Slot1.GravityType = GravityTypeValue.Arm_Cosine;
+    INTAKE_PIVOT_CONFIG.Slot1.kP = 15;
+    INTAKE_PIVOT_CONFIG.Slot1.kI = 0;
+    INTAKE_PIVOT_CONFIG.Slot1.kD = 0;
+    INTAKE_PIVOT_CONFIG.Slot1.kS = 0.15;
+    INTAKE_PIVOT_CONFIG.Slot1.kG = 0.25;
+    INTAKE_PIVOT_CONFIG.Slot1.StaticFeedforwardSign = StaticFeedforwardSignValue.UseClosedLoopSign;
+
     INTAKE_PIVOT_CONFIG.Feedback.SensorToMechanismRatio = 1.0 / ((12.0 / 84.0) * (30.0 / 80.0) * (22.0 / 48.0));
     INTAKE_PIVOT_CONFIG.MotionMagic.MotionMagicCruiseVelocity = 0;
     INTAKE_PIVOT_CONFIG.MotionMagic.MotionMagicAcceleration = 0;
