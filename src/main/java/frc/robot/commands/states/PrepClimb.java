@@ -20,7 +20,7 @@ public class PrepClimb extends Command {
   public void initialize() {
     RobotContainer.positionalInstance.setLiftPosition(ConstPositional.PREP_CLIMB);
     RobotContainer.positionalInstance.setForkLiftPivotDegrees(ConstPositional.PREP_BUDDY_CLIMB_ANGLE);
-
+    RobotContainer.positionalInstance.setIntakePivotDegrees(ConstPositional.PIVOT_ZERO);
   }
 
   // Called every time the scheduler runs while the command is scheduled.
