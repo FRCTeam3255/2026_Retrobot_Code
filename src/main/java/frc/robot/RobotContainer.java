@@ -40,6 +40,7 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.DeviceIDs.controllerIDs;
 import frc.robot.commands.AddVisionMeasurement;
 import frc.robot.commands.ResetPose;
+import frc.robot.commands.states.HasPowerCube;
 import frc.robot.constants.ChoreoTraj;
 import frc.robot.constants.ConstStateMachine.RobotStates;
 import frc.robot.constants.ConstSystem;
@@ -134,7 +135,7 @@ public class RobotContainer {
         .onTrue(PREP_CLIMB.TRY());
 
     // conDriver.btn_RightBumper
-    //     .onTrue(NONE.TRY());
+    // .onTrue(NONE.TRY());
 
     conDriver.btn_RightStick
         .onTrue(NONE.TRY())
@@ -177,7 +178,8 @@ public class RobotContainer {
     // .onTrue(PREP_INTAKE_LV1.TRY());
 
     conDriver.btn_LeftStick
-        .onTrue(HAS_POWER_CUBE.TRY());
+        .onTrue(Commands.runOnce(() -> stateMachineInstance.setState(RobotStates.HAS_POWER_CUBE)))
+        .onTrue(new HasPowerCube());
 
     hasPowerCubeTrigger
         .onTrue(HAS_POWER_CUBE.TRY());
