@@ -74,7 +74,10 @@ public class Positional extends SubsystemBase {
   }
 
   public void setIntakePivotDegrees(Angle degrees) {
-    intakePivot.setControl(intakePositionRequest.withPosition(degrees));
+    int slot = getIntakePivotDegrees().lte(intakePivotLastDesiredAngle) ? ConstPositional.INTAKE_PIVOT_SLOT_FAST
+        : ConstPositional.INTAKE_PIVOT_SLOT_SLOW;
+
+    intakePivot.setControl(intakePositionRequest.withPosition(degrees).withSlot(slot));
     intakePivotLastDesiredAngle = degrees;
   }
 
